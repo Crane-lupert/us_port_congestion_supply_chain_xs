@@ -1,0 +1,39 @@
+ticker,cik,name,sector,primary_form,port_dependence_axis,evidence_basis
+FRO,0000913290,Frontline plc,tanker,10-K,sea-only operations: fleet of 80+ VLCC/Suezmax/LR2 tankers,SEC EDGAR 10-K 2025-11-28
+EURN,0001604481,Euronav,tanker,20-F,sea-only VLCC/Suezmax fleet,EDGAR foreign issuer
+TK,0000911971,Teekay Corporation,tanker,20-F,floating LNG + tanker ops,EDGAR foreign issuer
+DHT,0001331284,"DHT Holdings, Inc.",tanker,20-F,VLCC pool,EDGAR foreign issuer
+TNK,0001419945,Teekay Tankers,tanker,20-F,Suezmax/Aframax/LR2,EDGAR foreign issuer
+STNG,0001483934,Scorpio Tankers,product-tanker,20-F,product tanker fleet,EDGAR foreign issuer
+INSW,0001679049,"International Seaways, Inc.",tanker,10-K,VLCC/Suezmax/LR2,EDGAR US issuer
+TRMD,0001655891,TORM plc,product-tanker,20-F,product tanker,EDGAR foreign issuer
+OSG,0000874501,OCTAVE SPECIALTY GROUP INC,tanker,10-K,US-flag Jones Act tanker,EDGAR US issuer
+ASC,0001577437,Ardmore Shipping Corp,product-tanker,20-F,MR product tanker,EDGAR foreign issuer
+NMM,0001415921,Navios Maritime Partners L.P.,shipping-bulk,20-F,containership + dry-bulk,EDGAR foreign issuer
+SBLK,0001386716,Star Bulk Carriers,dry-bulk,20-F,Capesize/Panamax dry-bulk,EDGAR foreign issuer
+GOGL,0001451536,Golden Ocean Group,dry-bulk,20-F,Capesize/Panamax dry-bulk,EDGAR foreign issuer
+EGLE,0001322439,Eagle Bulk Shipping,dry-bulk,10-K,Supramax/Ultramax,EDGAR US issuer
+DSX,0001318885,DIANA SHIPPING INC.,dry-bulk,20-F,Capesize/Panamax,EDGAR foreign issuer
+VALE,0000917851,Vale SA,iron-ore,20-F,Brazil iron ore export via Tubarao/Ponta da Madeira ports,EDGAR 20-F 2026-03-27
+BHP,0000811809,BHP Group,iron-ore-mining,annual,Australia iron ore export via Port Hedland; copper via Olympic Dam,EDGAR 6-K annual (operating subsidiary)
+RIO,0000863064,Rio Tinto,iron-ore-aluminum,20-F,Australia iron ore export via Dampier/Cape Lambert; aluminum,EDGAR 20-F 2026-02-19
+CLF,0000764065,Cleveland-Cliffs,iron-ore-steel,10-K,Great Lakes iron ore + US steel mills,EDGAR 10-K 2026-02-09
+MT,0001243429,ArcelorMittal,steel,20-F,Multi-country steel + US operations,EDGAR 20-F 2026-03-06
+STLD,0001022671,Steel Dynamics,steel,10-K,US electric arc furnace mills,EDGAR US issuer
+NUE,0000073309,NUCOR CORP,steel,10-K,US steel mills,EDGAR US issuer
+X,0001408898,United States Steel,steel,10-K,US integrated mills,EDGAR US issuer
+FCX,0000831259,Freeport-McMoRan,copper,10-K,Arizona+Indonesia copper export via West Coast,EDGAR US issuer
+SCCO,0001001838,Southern Copper,copper,10-K,Peru/Mexico copper export,EDGAR US issuer
+TECK,0000886986,TECK RESOURCES LTD,copper-zinc-coal,40-F,Canada coal + copper + zinc export via West Coast,EDGAR Canadian MJDS
+ADM,0000007084,Archer Daniels Midland,agri-grain,10-K,Mississippi River barge + Gulf export elevators,EDGAR 10-K 2026-02-17
+BG,0001996862,Bunge Global,agri-grain,10-K,Brazil/Argentina/US grain export,EDGAR US issuer (post-Viterra merger)
+NTR,0001725964,Nutrien Ltd.,fertilizer-potash,10-K,Canada potash export via Vancouver,EDGAR US issuer (incorp BC)
+MOS,0001285785,Mosaic,fertilizer-phosphate,10-K,Florida phosphate + Saskatchewan potash export,EDGAR US issuer
+CF,0001324404,CF Industries,fertilizer-nitrogen,10-K,Nitrogen/urea via Mississippi River+Gulf,EDGAR US issuer
+IPI,0001421461,Intrepid Potash,fertilizer-potash,10-K,New Mexico potash domestic,EDGAR US issuer
+LNG,0000003570,"Cheniere Energy, Inc.",LNG-export,10-K,Sabine Pass + Corpus Christi LNG export terminals,EDGAR 10-K 2026-02-26
+CQP,0001383650,Cheniere Energy Partners,LNG-export,10-K,Sabine Pass LNG export (operating subsidiary),EDGAR US issuer
+BTU,0001064728,Peabody Energy,coal,10-K,US thermal+metallurgical coal export via Gulf/East Coast,EDGAR US issuer
+ARCH,0001037676,Arch Resources,coal,10-K,US metallurgical coal export via East Coast,EDGAR US issuer
+HCC,0001691303,Warrior Met Coal,met-coal,10-K,Alabama metallurgical coal export via Mobile,EDGAR US issuer
+AMR,0001704715,"Alpha Metallurgical Resources, Inc.",met-coal,10-K,Central App metallurgical coal export via Norfolk/Mobile,EDGAR US issuer

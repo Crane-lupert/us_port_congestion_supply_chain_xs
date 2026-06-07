@@ -1,0 +1,69 @@
+{
+  "id": "U75",
+  "schema_version": "v1.1-2026-06-07-reframe-with-6amendments-2015-window",
+  "anchor": "Carvalho-Nirei-Saito-Tahbaz-Salehi_2021_QJE",
+  "commit_date": "2026-06-07",
+  "sample_scope": {
+    "data_source": "NOAA_Marine_Cadastre_US_only",
+    "spire_kpler_dependency": 0,
+    "ports_indexed_floor": 200,
+    "ports_indexed_actual": 666,
+    "ports_active_5day_sample": 476,
+    "ports_active_commercial": 337,
+    "firms_floor": 30,
+    "firms_curated_total": 38,
+    "firms_verified_active": 32,
+    "firms_historical_2024_merged": 6,
+    "period_start": "2015-01-01",
+    "period_end": "2024-12-31",
+    "period_start_revision_basis": "2014_monthly_zone_gdb_dual_format_avoided_per_Lock_F_HARD_KILL_risk"
+  },
+  "axis_signs": {
+    "exposed_firm_5d": "NEG",
+    "exposed_firm_10d": "NEG"
+  },
+  "alt_h": {
+    "commodity_spot_POS": "explicit_alt_H",
+    "alt_substitution_POS": "explicit_alt_H"
+  },
+  "L4_STRONG_distinct_matrix_committed": true,
+  "F_S35_4_paper_deep_read_completed_Day1": "partial_3_of_4_bai_li_paywalled_user_option_B_override",
+  "F_S35_saturation_HARD_KILL_amendment_4_armed": true,
+  "Layer_D_placebo_controls": [
+    "Carvalho_2021_firm_sales_growth",
+    "Bai_Li_2021_oil_trade_flow"
+  ],
+  "cluster_bootstrap": {
+    "B": 1000,
+    "seed": 20260607,
+    "cluster": "firm"
+  },
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "bonferroni_cells": 12,
+  "critical_t": 2.78,
+  "cost_bps": 10,
+  "phase0_subgate_results": {
+    "1a_i_wpi_us_ports_count": 666,
+    "1a_iv_calendar_2015_2024_daily_coverage_pct": 100.0,
+    "1b_extrap_event_count_conservative": 98,
+    "1c_firm_count_total": 38,
+    "1d_spire_kpler_dependency": 0,
+    "1e_anchor_paper_deep_read": "3_of_4_PASS_plus_bai_li_partial_paywall_override",
+    "1f_lock_F_us_data_anti_pattern": "CLEAN_vacuous_pre_code",
+    "1g_F_S35_2026_cohort_saturation_search": "CLEAN_no_firm_CAR_match",
+    "1h_vendored_asof_drift": "IN_SYNC"
+  },
+  "nature_hssc_2025_sectoral_precatalogued_non_matching": true,
+  "rule9_verdict": "LAUNCH-with-tag_user_explicit_override_2026-06-07_composite_55_70_pct_HARD_KILL",
+  "audits_committed": [
+    "audits/2026-06-07-U75-day1-evidence-audit.md",
+    "audits/2026-06-07-U75-day2-step1a-evidence-audit.md",
+    "audits/2026-06-07-U75-day2-step1b-1c-evidence-audit.md"
+  ],
+  "sha256": "db3c3ee04dda121e452cf8331cdadab0afba495e8db667a873f53b01ef94f6fb",
+  "sha256_basis": "sha256 of canonical-JSON of all preceding fields (sort_keys=False to preserve schema order, separators=(comma,colon), utf-8 encoded)"
+}
