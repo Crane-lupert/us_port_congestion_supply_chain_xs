@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment / secrets
+.env
+.env.local
+*.pem
+.pgpass
+
+# Data raw
+data/raw/
+data/cache/
+data/tmp/
+data/noaa_ais/
+data/anchor_pdfs/
+*.csv.gz
+*.parquet
+
+# Lookahead lock
+data/lookahead_lock.json.bak
+
+# Output / logs
+output/
+logs/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
