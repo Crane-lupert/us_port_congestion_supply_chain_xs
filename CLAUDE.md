@@ -1,11 +1,12 @@
 # us_port_congestion_supply_chain_xs — U75
 
 **ID**: U75 — Port congestion × US commodity producer equity cross-section (REFRAME path)
-**Status**: Phase 0 entry (bootstrapped 2026-06-07, post-sub-agent verify + 6 amendments)
+**Status**: **Phase 0 FROZEN-TWO-LAYER (2026-06-08)** — F-S35 family (Carvalho 2021 + Bai-Li 2021) sub-finding absorption confirmed; Phase 1 re-entry conditional on prerequisites in `audits/2026-06-08-U75-FROZEN-TWO-LAYER-close-report.md` §4
 **Anchor classification**: PARTIAL via **Carvalho-Nirei-Saito-Tahbaz-Salehi 2021 QJE** anchor swap + event-study DV + US-only NOAA constraint (L2 auto-down + L4 STRONG distinct 4-of-4 verified)
-**Bayesian prior LAYER A LOCKED**: ~17.5-30% PARTIAL → 25-35% L4 STRONG distinct 회복 후 (composite P(fail) 55-70% post-amendment)
-**Phase 0 duration**: 5-7 days, $0 LLM
-**Rule 9 verdict**: **LAUNCH-with-tag** (post-amendment 55-70% — 사용자 explicit override 의무, sub-agent 2026-06-07 verify 결과)
+**Phase 0 verdict numbers**: Bonferroni-12 = 3 / 6 sector-horizon cells signif (|t|>2.78, all POS direction); Sharpe gate PASS (best 2.13); Layer D max attenuation 0.918 (high h=5) → FROZEN-TWO-LAYER trigger
+**Pre-reg accounting**: Lock C `axis_signs.exposed_firm NEG default` REFUTED (0/6 NEG-direction signif); Lock C `alt_h.commodity_spot_POS + alt_substitution_POS` CONFIRMED (3/6 POS-direction signif) — both pre-registered Day-2 Lock C sha=db3c3ee0; §0.3 #2 Lock C post-hoc sign flip NOT TRIGGERED
+**Phase 0 duration**: 5-7 days nominal; actual 4 days, $0 LLM
+**Rule 9 verdict**: LAUNCH-with-tag executed (user explicit override 2026-06-07); composite P(HARD KILL fire) 55-70% post-amendment resolved at FROZEN tier (NOT advanced to LOCKED, NOT ABANDONED)
 
 ## Source-of-truth pointers
 

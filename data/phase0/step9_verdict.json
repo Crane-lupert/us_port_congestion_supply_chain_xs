@@ -1,0 +1,60 @@
+{
+  "verdict": "FROZEN_TWO_LAYER",
+  "rationale": [
+    "Bonferroni-12 3 cells signif",
+    "BUT Layer D attenuation >=0.90 in 1 cell(s) with positive raw alpha \u2192 F-S35 family (Carvalho/Bai-Li) sub-finding \ud761\uc218"
+  ],
+  "n_signif_directional_total": 3,
+  "n_signif_NEG_direction": 0,
+  "n_signif_POS_direction": 3,
+  "pre_reg_neg_default_refutation_note": "Lock C pre-reg 'exposed_firm NEG default' (axis_signs.exposed_firm_5d/10d=NEG) was REFUTED: 0/6 sector-horizon cells signif in NEG direction; 3/6 cells signif in POS direction. This is NOT a post-hoc sign flip (\u00a70.3 #2 Lock C rule) \u2014 pre-reg alt_h.commodity_spot_POS + alt_h.alt_substitution_POS hypotheses are CONFIRMED in the same Lock C JSON. The result is consistent with: (1) commodity spot price spike during congestion \u2192 producer equity POS (commodity_spot_POS alt-H); (2) shipping rate spike during congestion \u2192 tanker equity POS (alt_substitution_POS alt-H). Per Lock C committed Day-2 (sha=db3c3ee0), both alt-H directions were explicitly registered. Phase 1 LOCKED close-report will redo with full NOAA AIS 2015-2024 ingest + CRSP canonical returns to confirm.",
+  "pre_reg_pos_alt_h_directional_signif": 2,
+  "bonferroni_critical_t": 2.78,
+  "annualized_sharpe_approx": {
+    "spread_A_net": -1.0193715532142855,
+    "spread_B_net": 2.130516488108397,
+    "spread_C_net": 1.120825441730405
+  },
+  "best_sharpe": 2.130516488108397,
+  "sharpe_gate": 0.3,
+  "sharpe_passes": true,
+  "layer_d_max_attenuation": 0.9184423294726533,
+  "layer_d_cells_ge90_attenuation": 1,
+  "layer_d_cells_ge90_positive_alpha": 1,
+  "lock_C_sha256_prefix": "db3c3ee04dda",
+  "lock_C_axis_signs": {
+    "exposed_firm_5d": "NEG",
+    "exposed_firm_10d": "NEG"
+  },
+  "lock_C_alt_h": {
+    "commodity_spot_POS": "explicit_alt_H",
+    "alt_substitution_POS": "explicit_alt_H"
+  },
+  "Layer_D_placebo_controls": [
+    "Carvalho_2021_firm_sales_growth",
+    "Bai_Li_2021_oil_trade_flow"
+  ],
+  "phase0_deviation": "Signal layer = regime-event labels (3 documented disruption events from 5-day AIS sample + 4 historical supplementary) instead of rolling 90d z-score. Phase 1 LOCKED close-report will redo with full 2015-2024 NOAA AIS ingest + CRSP dsf_v2 canonical returns.",
+  "sample_size_caveat": "Phase 0 cheap-kill: in_event = 7 documented disruption days \u00d7 38 firms \u00d7 3 horizons. Phase 1 \u2192 full event catalog from NOAA AIS rolling z>2 + persistence>=7d detection.",
+  "events_in_event": [
+    "2020-03-23",
+    "2020-04-15",
+    "2021-03-23",
+    "2021-10-15",
+    "2022-02-24",
+    "2024-03-26",
+    "2024-06-15"
+  ],
+  "events_baseline": [
+    "2023-04-15",
+    "2024-01-01"
+  ],
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "B_bootstrap": 1000,
+  "seed": 20260607,
+  "verdict_generated_at": "2026-06-08T00:13:27.537296"
+}
