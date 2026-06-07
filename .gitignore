@@ -23,12 +23,16 @@ ENV/
 
 # Data raw
 data/raw/
+data/raw_sample/
 data/cache/
 data/tmp/
 data/noaa_ais/
 data/anchor_pdfs/
+data/ports/
+data/wpi_us/
 *.csv.gz
 *.parquet
+*.zip
 
 # Lookahead lock
 data/lookahead_lock.json.bak
