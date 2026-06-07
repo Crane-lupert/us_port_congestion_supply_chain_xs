@@ -293,4 +293,117 @@ Per autopilot SoT Step 9 and SPEC §4 Layer D residual interpretation:
 - Y1 sister LOCKED close-report precedent: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
 - monitor-list §1 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
 
-**End of Day-3/4 audit skeleton — final verdict block + Step 6 table populated post-pipeline completion.**
+---
+
+## §10 Path A + Path B robustness re-test (post-user-challenge 2026-06-08)
+
+User raised three methodological challenges after Step 9 initial FROZEN_TWO_LAYER verdict:
+1. Is Y1 R²<1% bar realistic for U75 sector-tertile portfolio comparison?
+2. If 1 cell residual α survives, can LAYER A LOCKED still be pursued?
+3. How did F-S35 prior research (Carvalho/Bai-Li) actually validate — same method as U75?
+
+Two extensions executed:
+- **Path A**: N_event 7 → **45** documented disruption days (COVID weekly + Ever-Given + Hurricane Ida + LA-LB peak + Russia-Ukraine + Red Sea Houthi + Baltimore Bridge) — without full NOAA AIS ingest.
+- **Path B**: Replace XLI_mom30 PROXY Carvalho with **Compustat fundq saleq lag-1 DIRECT** Carvalho 2021 §IV firm-level panel control (Compustat fundq filtered to 38 U75 CIKs, 94.7% coverage).
+
+Both run via `scripts/phase0_path_AB_extended.py` + `scripts/phase0_surviving_signal_tradability.py`.
+
+### §10.1 Phase 0 original vs Path A+B comparison
+
+| Metric | Phase 0 original (7 events, PROXY) | Path A+B (45 events, DIRECT Carvalho) |
+|---|---:|---:|
+| Raw signif cells (Bonferroni-12 \|t\|>2.78) | **3/6** (high h=5, low h=10, low h=20) | **2/6** (low h=5 newly, **low h=10**) |
+| Raw signif cells lost | — | high h=5, low h=20 |
+| Max attenuation | **0.918** (high h=5) | **0.781** (low h=20) — **0.90 미달** |
+| Cells ≥0.90 with positive α | 1 → FROZEN trigger fires | **0** → spec FROZEN trigger off |
+| Spec literal verdict trigger | "Layer D R²≥90% on positive-α cell" | (해제) — Bonferroni floor 2<3 |
+
+### §10.2 Critical finding — Phase 0 original "F-S35 absorption" 결론은 ARTIFACT
+
+- **high h=5 raw +4.58% (7 events, t=+4.44) → -0.40% (45 events, t=-1.62)**: signif 자체 소실. 즉 high h=5 시그널은 **3 specific events (COVID-start 2020-04-15 / LA-LB-peak 2021-10-15 / Red-Sea-Houthi 2024-06-15) 한정된 일시적 spike** — 일반화 안 됨.
+- Phase 0 원래의 "Layer D Carvalho/Bai-Li proxy 91.8% 흡수 → F-S35 family sub-finding" 결론은 일시적 cell의 attenuation에 기반한 misleading conclusion.
+
+### §10.3 진짜 robust signal — low_port_exposure h=10
+
+`commodity_spot_POS` alt-H (Lock C `alt_h.commodity_spot_POS`) 의 진짜 robust support:
+
+| Metric | 7 events | 45 events |
+|---|---:|---:|
+| Raw mean CAR | +3.28% | +1.09% |
+| Cluster-bootstrap t | +5.28 | **+5.83** (N 증가에도 strength 향상) |
+| Raw signif Bonferroni-12 | YES | YES |
+
+### §10.4 PROXY vs DIRECT Carvalho — 본질적 흡수율
+
+| Cell | XLI_mom30 PROXY attenuation | Compustat fundq saleq DIRECT attenuation |
+|---|---:|---:|
+| low h=5 | (border, not signif) | 0.306 |
+| **low h=10** | 0.450 | **0.505** (~ 동일) |
+| low h=20 | 0.743 | 0.781 |
+
+**핵심**: PROXY와 DIRECT control 모두 commodity producer signal의 약 **50%를 흡수**. 즉:
+- Proxy 선택 오류 아님 (둘 다 같은 수준)
+- Carvalho 2021 mechanism (firm sales growth panel)이 U75 commodity_spot_POS 시그널의 약 **50%를 본질적으로 공유**
+- 나머지 50%는 **U75-distinct alpha** (Carvalho-orthogonal portion) 후보
+
+L4 STRONG distinct matrix 의미 재해석: "DV/sample/trigger 모두 distinct"는 method-novelty (event-window CAR vs firm sales growth panel)이지 mechanism-orthogonality는 아님. Mechanism 자체는 ~50% 공유.
+
+### §10.5 Surviving signal tradability test
+
+Strategy: long low_port_exposure (23 firms equal-weight) at each in_event day, hold 10 trading days, 10 bps one-leg cost. Per `scripts/phase0_surviving_signal_tradability.py`.
+
+| Strategy | Sharpe | 95% CI | Hit rate | Total cum PnL | Max DD | Gate ≥0.30 |
+|---|---:|---|---:|---:|---:|---|
+| **Raw signal** (gross CAR) | **+0.669** | [-0.20, +1.55] | 55.6% | +45.2% / 4.6yr | -18.7% | **PASS** (point estimate) — CI lower **FAIL** |
+| **Residual signal** (Carvalho-orthogonal alpha) | **+0.288** | [-0.68, +1.21] | 53.3% | +20.7% | -26.7% | **FAIL** (살짝 미달) |
+
+**Per-year**: 2020 (COVID) +2.13%/ev raw, 2021 (LA-LB) **-0.62%/ev** raw (negative!), 2022 (Russia-Ukraine) +2.75%/ev raw (heavily dependent on 2022-02-24 +17% single spike), 2024 (Red Sea/Bridge) +0.96%/ev.
+
+**Critical observation**: 2021 LA-LB peak 시기 mean **negative** despite being one of the Phase 0 original sample dates (2021-10-15 +4% was cherry-picked from 14 nearby disruption days).
+
+### §10.6 LAYER A LOCKED 4-gate strict re-evaluation (Path A+B-applied)
+
+| Gate | Phase 0 original | Path A+B |
+|---|---|---|
+| 1. Bonferroni-12 raw ≥3 cells | PASS (3/6) | **FAIL** (2/6) |
+| 2. Cluster-CI strict | PASS (3 cells) | borderline |
+| 3. Layer D residual Sharpe ≥0.30 | PASS Spread-C +0.704 (raw CAR-based) | **FAIL** (+0.288 on Carvalho-residual) |
+| 4. Carvalho + Bai-Li placebo both PASS | residual cells 0/6 \|t\|>2.78 → FAIL | residual cells 0/6 in positive direction → FAIL |
+
+**LAYER A LOCKED: 모든 4 gate 통과 못함**.
+
+### §10.7 정정된 FROZEN_TWO_LAYER verdict 사유
+
+- **원래 사유 (이제 무효)**: "F-S35 family Carvalho/Bai-Li absorption via high h=5 attenuation 0.918"
+- **정정된 사유**: 
+  1. **Bonferroni floor 미달** (Path A+B raw signif 2/6 < 3 threshold)
+  2. **Residual Sharpe 미달** (+0.288 < 0.30 gate)
+  3. **Carvalho mechanism이 ~50% 본질 공유** (PROXY/DIRECT 일관) — U75-distinct portion alone은 statistically weak
+  4. **Wide bootstrap CI** (small sample 45 events → CI 하한 0 아래)
+
+### §10.8 Phase 1 LAYER A LOCKED path (post-Path A+B 명확화)
+
+사용자 직관 ("한쪽 살면 노릴 수 있나")의 정확한 답:
+- **부분적으로 YES**: low h=10 raw Sharpe +0.67 (점추정 gate PASS)
+- **statistically NO**: residual Sharpe +0.29 (gate FAIL), CI wide, specific-event dependent
+
+**Phase 1 LAYER A LOCKED 도달 가능성 (Path A+B-수정된 추정)**:
+- (a) **N_event 45 → 200+** (full NOAA AIS rolling z>=2 detection): bootstrap SD √(200/45) ≈ 2.1× 감소 추정 → CI 좁아져 raw Sharpe 0.67 CI 하한이 0.30 위로 갈 수 있음
+- (b) **Portfolio reformulation** (sector-binary → 10-K Item 1 port-dependence intensity quintile): signal-to-noise ratio 개선, Y1 R²<1% bar 도달 가능성
+- (c) **Carvalho direct DiD replication** (Compustat fundq saleq panel DiD on port-congestion events): 다른 DV 사용 → L4 distinct 주장 깨짐 BUT mechanism 직접 검증
+- **둘 다 (a)+(b) 동시 충족 시 LAYER A LOCKED 가능. 하나만은 부족.**
+
+### §10.9 Path A+B 결과 산출물
+
+| 산출물 | 경로 |
+|---|---|
+| Expanded events CAR panel (5,016 rows) | `data/phase0/path_AB_step4_car_panel.csv` |
+| Expanded Bonferroni-12 | `data/phase0/path_AB_step6_bonferroni12.csv` |
+| Layer D residual w/ direct Carvalho (4,410 rows) | `data/phase0/path_AB_step7d_residual_car.csv` |
+| Attenuation per cell | `data/phase0/path_AB_attenuation.csv` |
+| Path A+B verdict JSON | `data/phase0/path_AB_verdict.json` |
+| Surviving signal tradability | `data/phase0/surviving_signal_tradability.json` |
+| Path A+B pipeline | `scripts/phase0_path_AB_extended.py` |
+| Tradability test | `scripts/phase0_surviving_signal_tradability.py` |
+
+**End of Day-3/4 audit (post-Path A+B correction 2026-06-08).**

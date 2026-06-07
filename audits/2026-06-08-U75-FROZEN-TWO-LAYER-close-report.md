@@ -235,4 +235,77 @@ python -c "import json, hashlib; ld=json.load(open('data/lookahead_lock.json'));
 - **Acemoglu-Tahbaz-Salehi 2025 RES** — Day-1 deep-read PASS (4-of-4 STRONG distinct L4 matrix)
 - **monitor-list.md §1 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly**
 
-**End of Phase 0 FROZEN-TWO-LAYER close-report.**
+---
+
+## §8 Path A + Path B re-test correction (post-user-challenge 2026-06-08 evening)
+
+Per user pushback on §3 verdict logic, two robustness extensions executed:
+- **Path A**: N_event 7 → **45** documented disruption days (no full NOAA AIS ingest required)
+- **Path B**: Replace XLI_mom30 PROXY with **Compustat fundq saleq lag-1 DIRECT** Carvalho 2021 §IV firm-level panel control (94.7% coverage on 38 U75 CIKs)
+
+Full results in `audits/2026-06-08-U75-day3-day4-phase0-cheap-kill-audit.md` §10.
+
+### §8.1 Verdict 사유 정정 — "F-S35 absorption"이 아닌 "Bonferroni floor + Residual Sharpe 미달"
+
+| Component | Phase 0 original (7 events, PROXY) | Path A+B (45 events, DIRECT) |
+|---|---:|---:|
+| Raw signif | 3/6 | **2/6** |
+| Max attenuation | 0.918 (high h=5) | **0.781** (low h=20) |
+| Cells ≥0.90 with positive α | 1 → original FROZEN trigger | **0** → trigger off |
+| Surviving Bonferroni signif | high h=5, low h=10, low h=20 | low h=5, **low h=10** |
+
+**§1 line 6 (Layer D F6 absorption gate) 정정**:
+- **원래 진술 (이제 무효)**: "high h=5 attenuation 0.918 → Carvalho XLI_mom30 + Bai-Li USO_realvol30 absorb 91.8% of strongest cell → F-S35 family sub-finding 흡수 confirmed"
+- **정정**: Phase 0 original 7-event sample은 high h=5 시그널을 과대평가했다. 같은 cell이 45-event panel에서는 raw mean -0.40% (signif 자체 소실). 즉 high h=5 +4.58%는 3 specific events (COVID/LA-LB/Red-Sea) 한정 일시 spike였고, 일반화 안 됨.
+
+**§3.3 line "F-S35 family sub-finding absorption" 표현 부분 무효** — Phase 0 verdict가 FROZEN_TWO_LAYER인 것은 맞지만, 사유는 **F-S35 absorption이 아니라 Bonferroni floor 미달 + Residual Sharpe 미달**.
+
+### §8.2 정정된 LAYER A LOCKED 4-gate strict evaluation
+
+| Gate | Phase 0 original 평가 | Path A+B 평가 (canonical) |
+|---|---|---|
+| 1. Bonferroni-12 raw ≥3 cells | PASS (3 cells) | **FAIL** (2/6 — high h=5 일반화 안 됨, low h=20 border drop) |
+| 2. Cluster-CI strict | PASS (3 cells \|t\|>2.78) | borderline (2 cells) |
+| 3. Layer D residual Sharpe ≥0.30 | PASS Spread-C +0.704 (single-cell strategy on raw CAR) | **FAIL** (Carvalho-orthogonal residual Sharpe +0.288 살짝 미달) |
+| 4. Carvalho + Bai-Li placebo both PASS (residual cells \|t\|>2.78) | residual cells 0/6 → FAIL | 0/6 positive direction residual signif → FAIL |
+
+→ **LAYER A LOCKED: 4-gate 모두 통과 못함** (Path A+B canonical evaluation 기준).
+
+### §8.3 진짜 robust signal — low_port_exposure h=10
+
+`commodity_spot_POS` alt-H (Lock C `alt_h.commodity_spot_POS`)이 진짜 robust:
+- N=7: raw mean +3.28%, t=+5.28
+- N=45: raw mean +1.09%, **t=+5.83** (N 증가에도 strength 유지/향상)
+- direct Carvalho fundq saleq absorbed: 50% (PROXY XLI_mom30: 45% — proxy 선택 오류 아님, 본질적 공유)
+- residual α +0.54%/event, cluster-bootstrap t=+1.33 (< 2.78 critical)
+
+### §8.4 Tradability gate 정정 (살아남은 시그널만)
+
+Strategy: long low_port_exposure h=10 only (23 firms equal-weight, 10 bps one-leg cost), tested over 45 events × 4.6 years (~9.78 events/year):
+
+| Strategy | Sharpe | 95% CI | Hit rate | Total PnL | Max DD | Gate ≥0.30 |
+|---|---:|---|---:|---:|---:|---|
+| Raw signal | **+0.669** | [-0.20, +1.55] | 55.6% | +45.2% | -18.7% | PASS point — **FAIL CI lower** |
+| Residual signal (Carvalho-orthogonal) | **+0.288** | [-0.68, +1.21] | 53.3% | +20.7% | -26.7% | **FAIL** (살짝 미달) |
+
+Yearly: 2020 +2.13%/ev, 2021 **-0.62%/ev** (LA-LB period negative!), 2022 +2.75%/ev (single Russia-Ukraine 2022-02-24 +17% spike heavily drives), 2024 +0.96%/ev. Specific-event dependent, not consistent.
+
+### §8.5 Phase 1 LAYER A LOCKED path 정정 (구체화)
+
+사용자 직관 ("한쪽이라도 살면 노릴 수 있나"):
+- **partial YES**: low h=10 raw signal robust (Sharpe +0.67 point PASS)
+- **statistical NO**: Carvalho-orthogonal residual Sharpe +0.29 살짝 미달, CI wide, event-dependent
+
+Phase 1 LAYER A LOCKED 두 조건 충족 시 가능:
+1. **N_event 200+** (full NOAA AIS 2015-2024 rolling z>=2 + persistence detection) → bootstrap SD √(200/45) ≈ 2.1× 감소 → raw Sharpe +0.67 CI lower could exceed 0.30
+2. **Portfolio reformulation** sector-tertile → 10-K Item 1 port-dependence intensity **quintile rank** (Q1-Q5 long-short) → factor exposure 정밀 hedge → Y1 R²<1% bar 도달 가능성
+
+**둘 다 충족 시 LAYER A LOCKED 도달 가능, 하나만으로는 부족**. Phase 1 prerequisites §4 둘 다 의무화.
+
+### §8.6 §4 Phase 1 re-entry prerequisites 갱신 사항
+
+기존 §4의 7 prerequisites는 유효. 추가로 **2개 강화**:
+- §4.5 강화: N_event ≥ 30 → **N_event ≥ 200** (Path A+B 결과에 따른 minimum power 요건)
+- §4.NEW (8번째): **Portfolio reformulation to quintile rank-based long-short** (sector-binary 한계, Path A+B에서 확인) — 10-K Item 1 port-dependence intensity scoring 우선
+
+**End of Phase 0 FROZEN-TWO-LAYER close-report (post-Path A+B correction 2026-06-08).**

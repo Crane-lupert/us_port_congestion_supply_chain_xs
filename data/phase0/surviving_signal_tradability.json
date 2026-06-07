@@ -1,0 +1,34 @@
+{
+  "surviving_signal": "low_port_exposure_h10",
+  "n_events": 45,
+  "event_time_span_years": 4.602327173169062,
+  "events_per_year": 9.777662105889352,
+  "cost_bps_one_leg": 10.0,
+  "raw_signal": {
+    "annualized_sharpe": 0.6694923918088674,
+    "sharpe_ci_95": [
+      -0.20109747393486474,
+      1.5537773287141954
+    ],
+    "annualized_return_pct": 9.825862790578883,
+    "hit_rate_pct": 55.55555555555556,
+    "total_cumulative_pnl_pct": 45.22183532091199,
+    "max_drawdown_pct": -18.724034967427254,
+    "sharpe_gate_pass": true,
+    "sharpe_gate_pass_ci_lower": false
+  },
+  "residual_signal": {
+    "annualized_sharpe": 0.2883797614995266,
+    "sharpe_ci_95": [
+      -0.6772177854374432,
+      1.2045957293361538
+    ],
+    "annualized_return_pct": 4.4955508474207075,
+    "hit_rate_pct": 53.333333333333336,
+    "total_cumulative_pnl_pct": 20.689995823447525,
+    "max_drawdown_pct": -26.6924170243432,
+    "sharpe_gate_pass": false,
+    "sharpe_gate_pass_ci_lower": false,
+    "interpretation": "After Carvalho 2021 firm-sales-growth direct control (Compustat fundq saleq lag-1), residual is U75-distinct alpha component"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "strict_layer_a_locked_pass": false,
+  "relaxed_layer_a_locked_pass": true,
+  "raw_signif_cells_of_6": 3,
+  "residual_signif_cells_of_6": 2,
+  "best_residual_sharpe": 0.7037016699294293,
+  "residual_sharpe_passes": true,
+  "factor_r2_summary": {
+    "high_port_exposure_mean": 0.3149188294150705,
+    "low_port_exposure_mean": 0.5056850945384431
+  },
+  "verdict_per_strict_criteria": "FROZEN_TWO_LAYER_RELAXED_THIN"
+}

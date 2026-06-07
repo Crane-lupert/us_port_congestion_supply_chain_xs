@@ -1,0 +1,15 @@
+{
+  "n_in_event_days": 45,
+  "carvalho_direct_coverage_pct": 94.73684210526315,
+  "raw_signif_cells_of_6": 2,
+  "residual_signif_cells_of_6": 3,
+  "layer_d_max_attenuation": 0.7812498545912943,
+  "layer_d_cells_ge90_attenuation_positive_alpha": 0,
+  "verdict": "FROZEN_TWO_LAYER_borderline (Bonferroni floor not met)",
+  "comparison_to_phase0_original": {
+    "phase0_raw_signif": 3,
+    "phase0_residual_signif": 0,
+    "phase0_max_attenuation": 0.918,
+    "phase0_verdict": "FROZEN_TWO_LAYER"
+  }
+}

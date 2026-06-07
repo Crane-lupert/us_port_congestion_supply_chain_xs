@@ -1,0 +1,44 @@
+[
+  {
+    "portfolio": "Spread_A_long_low_short_high (market-neutral)",
+    "n_obs": 1729,
+    "alpha_daily": -0.0007526750418898666,
+    "alpha_annualized_pct": -18.967411055624638,
+    "factor_R2_pct": 10.858287813588795,
+    "sharpe_raw_annualized": -0.2059781440244169,
+    "sharpe_alpha_annualized": -0.6274328836882452,
+    "t_alpha": -0.7692922057218734,
+    "n_factors": 14,
+    "annual_cost": 0.024,
+    "net_alpha_annualized": -0.21367411055624638,
+    "net_sharpe_alpha": -0.7068237355254149
+  },
+  {
+    "portfolio": "Spread_B_long_both (gross long, h-equivalent)",
+    "n_obs": 1729,
+    "alpha_daily": 0.0007723723350305976,
+    "alpha_annualized_pct": 19.463782842771057,
+    "factor_R2_pct": 65.49641208924,
+    "sharpe_raw_annualized": 0.907367304000769,
+    "sharpe_alpha_annualized": 1.0905839086598084,
+    "t_alpha": 1.3371592762016464,
+    "n_factors": 14,
+    "annual_cost": 0.012,
+    "net_alpha_annualized": 0.18263782842771056,
+    "net_sharpe_alpha": 1.0233461727600868
+  },
+  {
+    "portfolio": "Spread_C_long_low_only (single-leg directional)",
+    "n_obs": 1729,
+    "alpha_daily": 0.00047484101406701447,
+    "alpha_annualized_pct": 11.965993554488765,
+    "factor_R2_pct": 77.06133990105381,
+    "sharpe_raw_annualized": 0.7659420373652824,
+    "sharpe_alpha_annualized": 0.7884221583099967,
+    "t_alpha": 0.966680320675804,
+    "n_factors": 14,
+    "annual_cost": 0.012,
+    "net_alpha_annualized": 0.10765993554488766,
+    "net_sharpe_alpha": 0.7093558788854114
+  }
+]
