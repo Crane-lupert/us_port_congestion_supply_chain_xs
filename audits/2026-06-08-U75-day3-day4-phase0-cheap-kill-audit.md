@@ -1,10 +1,10 @@
 # U75 Phase 0 Day-3/Day-4 cheap-kill audit (Step 2-9 overnight autopilot)
 
 **작성일**: 2026-06-08 (Day-3 start 2026-06-07 23:38 → Day-4)
-**Source-of-truth**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 2-9
-**Repo**: `D:/vscode/us_port_congestion_supply_chain_xs/`
+**Source-of-truth**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 2-9
+**Repo**: `<internal>/us_port_congestion_supply_chain_xs/`
 **Predecessors**: Day-1 / Day-2 Step 1a / Day-2 Step 1b-1c audits + Lock C SHA-256 commit `db3c3ee0` (schema v1.1-2015-window) per `f3a0d41`
-**Mode**: repo-autonomy-overnight (per `D:/vscode/meta-harness/skills/repo-autonomy-overnight/SKILL.md`)
+**Mode**: repo-autonomy-overnight (per `<internal>/meta-harness/skills/repo-autonomy-overnight/SKILL.md`)
 
 ---
 
@@ -105,8 +105,8 @@ Autopilot SoT (§STEP 2 SIGNAL) specified weekly per-port port-call density z-sc
 
 ### 3.3 Source
 
-- Stock prices: yfinance (Phase 0 cheap-kill speed). Phase 1 LOCKED will re-run on CRSP dsf_v2 (`E:/wrds-data-courier/output/dump/crsp_a_stock.dsf_v2.csv.gz` 4.42 GB REAL).
-- FF5 + UMD daily: `E:/wrds-data-courier/output/dump/ff_all.fivefactors_daily.csv.gz` (date, mktrf, smb, hml, rmw, cma, rf, umd; ≥1963).
+- Stock prices: yfinance (Phase 0 cheap-kill speed). Phase 1 LOCKED will re-run on CRSP dsf_v2 (`<wrds-dump>/output/dump/crsp_a_stock.dsf_v2.csv.gz` 4.42 GB REAL).
+- FF5 + UMD daily: `<wrds-dump>/output/dump/ff_all.fivefactors_daily.csv.gz` (date, mktrf, smb, hml, rmw, cma, rf, umd; ≥1963).
 - Sector ETF / commodity proxies (Step 7d Layer D): yfinance (IYT, DBC, USO, XLE, XLB, XLI).
 
 ---
@@ -276,7 +276,7 @@ Per autopilot SoT Step 9 and SPEC §4 Layer D residual interpretation:
 |---|---|
 | Pipeline end-to-end | `python scripts/phase0_cheap_kill.py` |
 | Lock C verify | `python -c "import json,hashlib; ... sha256 of data/lookahead_lock.json"` (per `f3a0d41`) |
-| FF5+UMD daily | `pd.read_csv('E:/wrds-data-courier/output/dump/ff_all.fivefactors_daily.csv.gz', compression='gzip')` |
+| FF5+UMD daily | `pd.read_csv('<wrds-dump>/output/dump/ff_all.fivefactors_daily.csv.gz', compression='gzip')` |
 | yfinance batch | `yf.download([38 tickers + SPY+IYT+DBC+USO+XLE+XLB+XLI], start='2019-01-01', end='2025-12-31', auto_adjust=True, group_by='ticker')` |
 | Cluster bootstrap | B=1000, seed=20260607, cluster=firm; per Lock C `cluster_bootstrap` block |
 
@@ -284,13 +284,13 @@ Per autopilot SoT Step 9 and SPEC §4 Layer D residual interpretation:
 
 ## §9 Cross-reference
 
-- Autopilot SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
+- Autopilot SoT: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
 - Day-1: `audits/2026-06-07-U75-day1-evidence-audit.md`
 - Day-2 Step 1a: `audits/2026-06-07-U75-day2-step1a-evidence-audit.md`
 - Day-2 Step 1b/1c: `audits/2026-06-07-U75-day2-step1b-1c-evidence-audit.md`
 - Lock C JSON: `data/lookahead_lock.json` (sha=db3c3ee0)
 - SPEC: `SPEC.md` §1.X L4 STRONG distinct matrix + §4 Step 7d Layer D
-- Y1 sister LOCKED close-report precedent: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
+- Y1 sister LOCKED close-report precedent: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
 - monitor-list §1 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
 
 ---

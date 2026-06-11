@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-REPO = Path("D:/vscode/us_port_congestion_supply_chain_xs")
-WRDS_DUMP = Path("E:/wrds-data-courier/output/dump")
+REPO = Path("<internal>/us_port_congestion_supply_chain_xs")
+WRDS_DUMP = Path("<wrds-dump>/output/dump")
 
 EVENT_DATES = [
     ("2020-03-23", "COVID-WFH-week",     "in_event"),

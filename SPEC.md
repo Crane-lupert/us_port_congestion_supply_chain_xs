@@ -2,8 +2,8 @@
 
 **Status**: Phase 0 entry (REFRAME + post-sub-agent-verify + 6 amendments)
 **Bootstrapped**: 2026-06-07
-**Source-of-truth review**: `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
-**Autopilot prompt SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
+**Source-of-truth review**: `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
+**Autopilot prompt SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
 **Rule 9 verdict**: LAUNCH-with-tag (post-amendment 55-70%, 사용자 explicit override 의무)
 **Anchor**: PARTIAL via Carvalho-Nirei-Saito-Tahbaz-Salehi 2021 QJE swap (L2 auto-down + L4 STRONG distinct 4-of-4 verified)
 
@@ -20,7 +20,7 @@
 4. **U75-11(e) ZERO TOLERANCE** (Y1 sister inheritance from monitor-list §2): Spire/Kpler API import/data fetch → AUTO ABANDON
 5. **U75-11(f) SATURATION HARD KILL (amendment #4)**: F-S35 family newly-published firm-CAR DV paper detected during Phase 0 → ABANDON. Stage 1 semi-annual search 의무.
 
-> **Note (2026-06-07) — Pre-catalogued non-matching newer entrant**: F-S35 family Stage 1 semi-annual search 에서 **Nature HSSC 2025 (s41599-025-04634-0, China sectoral × GSC pressure index, "The impact of global supply chain pressure on the stock market: A sectoral view")** 사전 catalogued as **non-matching newer entrant** (sectoral aggregate not firm-CAR + China not US + GSC pressure index not AIS port-call density). 추후 동일 paper 가 search hit 으로 11(f) HARD KILL fire 하지 않도록 백서. Source: `D:/vscode/meta-harness/audits/2026-06-07-U75-already-fixed-plus-nature-2025-newer-entrant-advisory.md`.
+> **Note (2026-06-07) — Pre-catalogued non-matching newer entrant**: F-S35 family Stage 1 semi-annual search 에서 **Nature HSSC 2025 (s41599-025-04634-0, China sectoral × GSC pressure index, "The impact of global supply chain pressure on the stock market: A sectoral view")** 사전 catalogued as **non-matching newer entrant** (sectoral aggregate not firm-CAR + China not US + GSC pressure index not AIS port-call density). 추후 동일 paper 가 search hit 으로 11(f) HARD KILL fire 하지 않도록 백서. Source: `<internal>/meta-harness/audits/2026-06-07-U75-already-fixed-plus-nature-2025-newer-entrant-advisory.md`.
 
 ### Advisory floor (NOT strict KILL)
 - Sub-period event distribution

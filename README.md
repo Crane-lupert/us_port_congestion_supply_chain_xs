@@ -11,11 +11,11 @@ Phase 0 cheap-kill 5-7 days, $0 LLM. PARTIAL via **Carvalho-Nirei-Saito-Tahbaz-S
 - **F-S35 4-paper PDF body §-by-§ Day-1 deep-read (amendment #6)** — Carvalho-Nirei-Saito-Tahbaz-Salehi + Bai-Li + Cost of Delivery Delays + Acemoglu
 
 ## Quick links
-- Pre-bootstrap review (SoT): `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` (amendment-applied)
-- Autopilot prompt (SoT): `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
-- Stage B: `D:/vscode/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
-- Y1 LOCKED precedent (sister): `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
-- Sister U63: `D:/vscode/us_ais_route_diversion_event_study_xs/`
+- Pre-bootstrap review (SoT): `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` (amendment-applied)
+- Autopilot prompt (SoT): `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
+- Stage B: `<internal>/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
+- Y1 LOCKED precedent (sister): `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
+- Sister U63: `<internal>/us_ais_route_diversion_event_study_xs/`
 
 ## Status
 - Bootstrapped: 2026-06-07 (sub-agent verify + 6 amendments applied)

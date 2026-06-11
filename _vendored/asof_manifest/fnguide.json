@@ -4,11 +4,11 @@
     "vendor": "fnguide",
     "last_full_rebuild": "2026-06-04T19:10:28Z",
     "scanner_version": "fnguide_scanner.py@v1.0_2026-06-05",
-    "dump_root_or_endpoint": "E:/Fnguide/ + E:/personal_bot_kr_data_fnguide_backup/data_fnguide/",
+    "dump_root_or_endpoint": "<fnguide>/ + <kr-fnguide-backup>/data_fnguide/",
     "notes": "Initial stub seeded from KR23 §6 evidence (4-firm × FY2023 Pattern A + Samsung FP56000500 Pattern B). Empirical deltas pending fnguide_scanner.py first full run (DART OpenAPI cross-ref ~50 firms × 5 fiscal years)."
   },
   "entries": {
-    "fnguide.E:/Fnguide/매출액_원.xlsx.default": {
+    "fnguide.<fnguide>/매출액_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -198,7 +198,7 @@
         "last_reviewed": "2026-06-04T19:10:28Z"
       }
     },
-    "fnguide.E:/Fnguide/영업이익_원.xlsx.default": {
+    "fnguide.<fnguide>/영업이익_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -388,7 +388,7 @@
         ]
       }
     },
-    "fnguide.E:/Fnguide/매출원가_원.xlsx.default": {
+    "fnguide.<fnguide>/매출원가_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -514,7 +514,7 @@
         ]
       }
     },
-    "fnguide.E:/Fnguide/총자산_원.xlsx.default": {
+    "fnguide.<fnguide>/총자산_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -704,7 +704,7 @@
         ]
       }
     },
-    "fnguide.E:/Fnguide/총자본_원.xlsx.default": {
+    "fnguide.<fnguide>/총자본_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -893,7 +893,7 @@
         ]
       }
     },
-    "fnguide.E:/Fnguide/총자산증가율_전분기_원.xlsx.default": {
+    "fnguide.<fnguide>/총자산증가율_전분기_원.xlsx.default": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -906,7 +906,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/Fnguide/관리종목여부.xlsx.default": {
+    "fnguide.<fnguide>/관리종목여부.xlsx.default": {
       "classification": "suspected_pattern_b_forward_fill_backwards",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -919,7 +919,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/Fnguide/daily_price.csv.default": {
+    "fnguide.<fnguide>/daily_price.csv.default": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -931,7 +931,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/Fnguide/daily_시가총액.xlsx.default": {
+    "fnguide.<fnguide>/daily_시가총액.xlsx.default": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -942,7 +942,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/Fnguide/daily_거래량.xlsx.default": {
+    "fnguide.<fnguide>/daily_거래량.xlsx.default": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -953,7 +953,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/Fnguide/수정주가.xlsx.default": {
+    "fnguide.<fnguide>/수정주가.xlsx.default": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -965,20 +965,20 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#관리종목여부": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#관리종목여부": {
       "classification": "suspected_pattern_b_forward_fill_backwards",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
       "shift_recipe": "external_lookup",
       "shift_recipe_fallback_days": 15,
-      "notes": "Same suspected pattern as E:/Fnguide/관리종목여부.xlsx but daily-bundled in §B. personal_bot_kr/shared/data_io/fnguide_pit.py admin_flag source.",
+      "notes": "Same suspected pattern as <fnguide>/관리종목여부.xlsx but daily-bundled in §B. <personal-bot>/shared/data_io/fnguide_pit.py admin_flag source.",
       "provenance": {
         "evidence_audit": "audits/2026-06-05-personal-bot-fleet-asof-audit.md §2.3",
         "added": "2026-06-05",
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#KOSPI 200 편입여부": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#KOSPI 200 편입여부": {
       "classification": "suspected_pattern_b_forward_fill_backwards",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -991,44 +991,44 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/한국주식_거래관련간단하게.CSV#시가총액 (티커-상장예정주식수 포함)(원)": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/한국주식_거래관련간단하게.CSV#시가총액 (티커-상장예정주식수 포함)(원)": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
       "shift_recipe": "none",
-      "notes": "SSC daily market cap, trade-date stamped. personal_bot_kr PIT cache market_cap source.",
+      "notes": "SSC daily market cap, trade-date stamped. <personal-bot> PIT cache market_cap source.",
       "provenance": {
         "evidence_audit": "data/fnguide-dump-usability-snapshot.md §B.1",
         "added": "2026-06-05",
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/한국주식_거래관련간단하게.CSV#상장주식수(주)": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/한국주식_거래관련간단하게.CSV#상장주식수(주)": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
       "shift_recipe": "none",
-      "notes": "SSC daily listed shares, trade-date stamped. personal_bot_kr PIT cache listed_shares source.",
+      "notes": "SSC daily listed shares, trade-date stamped. <personal-bot> PIT cache listed_shares source.",
       "provenance": {
         "evidence_audit": "data/fnguide-dump-usability-snapshot.md §B.1",
         "added": "2026-06-05",
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#FP70*": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#FP70*": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
       "shift_recipe": "external_lookup",
       "shift_recipe_fallback_days": 90,
-      "notes": "Wildcard entry — all FP70xxxx item codes in §B (FSP-IFRS(C) derived performance items) inherit Pattern A from underlying §A.2 fundamentals. Used by personal_bot_kr/research/fundamental_momentum/extract_panel.py.",
+      "notes": "Wildcard entry — all FP70xxxx item codes in §B (FSP-IFRS(C) derived performance items) inherit Pattern A from underlying §A.2 fundamentals. Used by <personal-bot>/research/fundamental_momentum/extract_panel.py.",
       "provenance": {
         "evidence_audit": "audits/2026-06-05-personal-bot-fleet-asof-audit.md §2.1",
         "added": "2026-06-05",
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#6000*": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#6000*": {
       "classification": "pattern_a_external_cross_ref_required",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -1041,7 +1041,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#FP56000500": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#FP56000500": {
       "classification": "pattern_b_forward_fill_backwards",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": null,
@@ -1053,7 +1053,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#F730*": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#F730*": {
       "classification": "suspected_safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -1065,7 +1065,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#CI20*": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#CI20*": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",
@@ -1077,7 +1077,7 @@
         "last_reviewed": "2026-06-05"
       }
     },
-    "fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<*>.CSV#S41*": {
+    "fnguide.<kr-fnguide-backup>/data_fnguide/<*>.CSV#S41*": {
       "classification": "safe",
       "raw_as_of_field": "column_date",
       "safe_as_of_field": "column_date",

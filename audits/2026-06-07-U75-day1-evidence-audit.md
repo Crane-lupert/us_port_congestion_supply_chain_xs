@@ -1,8 +1,8 @@
 # U75 Phase 0 Day-1 evidence audit (sub-gates 1d/1e/1f/1g/1h)
 
 **작성일**: 2026-06-07
-**Source-of-truth**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1
-**Repo**: `D:/vscode/us_port_congestion_supply_chain_xs/`
+**Source-of-truth**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1
+**Repo**: `<internal>/us_port_congestion_supply_chain_xs/`
 **Scope**: Day-1 obligatory cheap-kill gates ONLY (1d / 1e / 1f / 1g / 1h). 1a / 1b / 1c (NOAA / event-count / firm-port mapping feasibility) DEFERRED to Day-2 multi-day data probe.
 
 ---
@@ -16,9 +16,9 @@
 | 1e/2 Acemoglu-Tahbaz-Salehi w27565 PDF deep-read | **PASS** | NBER `w27565.pdf` (RES 2025 precursor) | THEORETICAL: customized supplier-customer bargaining + firm failure cascade comparative statics. **No empirical DV.** |
 | 1e/3 arXiv 2501.08728 "Cost of Delivery Delays" PDF deep-read | **PASS** | `arxiv.org/pdf/2501.08728` direct | Carreras-Valle & Ferrari 2025. CALIBRATED MACRO model. DV = output (−7.3%) / price (+1.8%) / inventory-to-sales ratio. Sample = US manufacturing imports 2018-2024 calibration. **NOT firm-CAR.** |
 | 1e/4 Bai-Li 2021 SSRN 3851173 PDF deep-read | **PARTIAL — paywall structural** | SSRN Cloudflare 403 corroborated (urllib + CDP both 403, terminal_url has Cloudflare challenge token `cf_chl_rt_tk`) | Abstract via WebSearch confirms: title "The Congestion Effect of Oil Transportation and Its Trade Implications" (Xiwen Bai, Yiliang Li); search-and-matching model (oil exporters + tankers + final good producer); DV = oil trade volume + final good production + price volatility (model output). **NOT firm-CAR.** Full §-by-§ body deep-read BLOCKED. |
-| 1f Lock F US-data anti-pattern grep | **PASS (vacuous)** | `bash D:/vscode/meta-harness/scripts/audit-pipeline-determinism.sh D:/vscode/us_port_congestion_supply_chain_xs/` | CLEAN — no Pattern A/A'/B/C hits. Empty `src/`+`scripts/` directories (no code yet). |
+| 1f Lock F US-data anti-pattern grep | **PASS (vacuous)** | `bash <internal>/meta-harness/scripts/audit-pipeline-determinism.sh <internal>/us_port_congestion_supply_chain_xs/` | CLEAN — no Pattern A/A'/B/C hits. Empty `src/`+`scripts/` directories (no code yet). |
 | 1g Semi-annual F-S35 saturation search | **PASS** | WebSearch | No 2026-cohort port-congestion firm-CAR DV paper detected on SSRN/arXiv/NBER. Closest neighbors are congestion-pricing/transit-equity/AIS-behavior, none with firm-CAR DV. |
-| 1h Vendored asof drift check | **PASS (semantics)** | `python D:/vscode/meta-harness/scripts/asof-vendored/check-drift.py` | SoT v1 ≡ vendored v1, lock age 0d, drifted 0 of 7. Exit code 1 from Windows CP949 codec on "✓" print; content-level CLEAN. |
+| 1h Vendored asof drift check | **PASS (semantics)** | `python <internal>/meta-harness/scripts/asof-vendored/check-drift.py` | SoT v1 ≡ vendored v1, lock age 0d, drifted 0 of 7. Exit code 1 from Windows CP949 codec on "✓" print; content-level CLEAN. |
 
 **Composite Day-1 verdict**: **5 PASS + 1 PARTIAL (Bai-Li deep-read blocked by structural Cloudflare paywall, CDP corroborated).**
 
@@ -83,7 +83,7 @@ Per autopilot prompt §1e, evidence logged = methodology + DV class + sample + i
 
 ### 2.1 Repo grep (case-insensitive)
 
-- Tool: Grep `spire|kpler|Spire|Kpler|SPIRE|KPLER` over `D:/vscode/us_port_congestion_supply_chain_xs/`
+- Tool: Grep `spire|kpler|Spire|Kpler|SPIRE|KPLER` over `<internal>/us_port_congestion_supply_chain_xs/`
 - Hits: 4 files — all governance/lock declarations:
   - `CLAUDE.md` — Spire/Kpler zero-tolerance lock declaration
   - `SPEC.md` — same lock declaration  
@@ -104,13 +104,13 @@ Zero Spire/Kpler dependency or import. PASS. Will be re-checked at Day-2/Phase-1
 
 ## §3 1f Lock F US-data deterministic violation evidence
 
-Output of `bash D:/vscode/meta-harness/scripts/audit-pipeline-determinism.sh D:/vscode/us_port_congestion_supply_chain_xs/`:
+Output of `bash <internal>/meta-harness/scripts/audit-pipeline-determinism.sh <internal>/us_port_congestion_supply_chain_xs/`:
 
 ```
 ==========================================================
 Lock F — Pipeline Determinism Audit
-Repo: D:/vscode/us_port_congestion_supply_chain_xs/
-Search paths: D:/vscode/us_port_congestion_supply_chain_xs//src D:/vscode/us_port_congestion_supply_chain_xs//scripts
+Repo: <internal>/us_port_congestion_supply_chain_xs/
+Search paths: <internal>/us_port_congestion_supply_chain_xs//src <internal>/us_port_congestion_supply_chain_xs//scripts
 ==========================================================
 --- Pattern A — SQL ANY_VALUE() (CRITICAL) ---       (no hits)
 --- Pattern A' — pandas groupby.agg(...first) on classification (HIGH) ---  (no hits)
@@ -134,7 +134,7 @@ Vacuous PASS (no code yet). Re-run mandatory after any src/ or scripts/ code lan
 
 ## §5 1h Vendored asof drift evidence
 
-Output of `python D:/vscode/meta-harness/scripts/asof-vendored/check-drift.py D:/vscode/us_port_congestion_supply_chain_xs/`:
+Output of `python <internal>/meta-harness/scripts/asof-vendored/check-drift.py <internal>/us_port_congestion_supply_chain_xs/`:
 
 ```
 target:           D:\vscode\us_port_congestion_supply_chain_xs
@@ -209,25 +209,25 @@ Per autopilot prompt §STEP 1 sub-gate 1e literal:
 
 | Step | Reproduction command |
 |---|---|
-| 1d Spire/Kpler repo grep | `Grep "spire\|kpler\|Spire\|Kpler\|SPIRE\|KPLER" d:/vscode/us_port_congestion_supply_chain_xs --output_mode files_with_matches` |
+| 1d Spire/Kpler repo grep | `Grep "spire\|kpler\|Spire\|Kpler\|SPIRE\|KPLER" <internal>/us_port_congestion_supply_chain_xs --output_mode files_with_matches` |
 | 1d Python importlib | `python -c "import importlib.util; print(importlib.util.find_spec('spire'), importlib.util.find_spec('kpler'))"` |
 | 1e/1 Carvalho QJE | `curl -L -A "Mozilla/5.0" -o /tmp/carvalho.pdf "https://vasco-m-carvalho.github.io/pdfs/JapanEQ.pdf" && pdftotext -l 3 /tmp/carvalho.pdf -` |
 | 1e/2 Acemoglu w27565 | `curl -L -A "Mozilla/5.0" -o /tmp/acemoglu.pdf "https://www.nber.org/system/files/working_papers/w27565/w27565.pdf" && pdftotext -l 3 /tmp/acemoglu.pdf -` |
 | 1e/3 arXiv 2501.08728 | `curl -L -A "Mozilla/5.0" -o /tmp/arxiv2501.pdf "https://arxiv.org/pdf/2501.08728" && pdftotext -l 3 /tmp/arxiv2501.pdf -` |
-| 1e/4 Bai-Li SSRN CDP | `python D:/vscode/meta-harness/templates/external-api-reachability-corroboration.py "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3851173"` |
-| 1f Lock F | `bash D:/vscode/meta-harness/scripts/audit-pipeline-determinism.sh D:/vscode/us_port_congestion_supply_chain_xs/` |
+| 1e/4 Bai-Li SSRN CDP | `python <internal>/meta-harness/templates/external-api-reachability-corroboration.py "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3851173"` |
+| 1f Lock F | `bash <internal>/meta-harness/scripts/audit-pipeline-determinism.sh <internal>/us_port_congestion_supply_chain_xs/` |
 | 1g Saturation search | WebSearch `port congestion firm equity CAR event-study cross-section 2026 SSRN arXiv NBER` |
-| 1h asof drift | `python D:/vscode/meta-harness/scripts/asof-vendored/check-drift.py D:/vscode/us_port_congestion_supply_chain_xs/` |
+| 1h asof drift | `python <internal>/meta-harness/scripts/asof-vendored/check-drift.py <internal>/us_port_congestion_supply_chain_xs/` |
 
 ---
 
 ## §9 Cross-reference
 
-- Autopilot SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
-- Pre-bootstrap review SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
+- Autopilot SoT: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
+- Pre-bootstrap review SoT: `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
 - CLAUDE.md §A.4 L4 matrix (this repo)
 - SPEC.md §1.X L4 matrix (this repo)
-- Y1 sister LOCKED close-report: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` (NOAA inheritance baseline)
-- Monitor-list: `D:/vscode/meta-harness/audits/monitor-list.md` §1 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
+- Y1 sister LOCKED close-report: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` (NOAA inheritance baseline)
+- Monitor-list: `<internal>/meta-harness/audits/monitor-list.md` §1 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
 
 **End of Day-1 evidence audit.**

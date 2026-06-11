@@ -1,8 +1,8 @@
 # U75 Phase 0 Day-2 Step 1b/1c evidence audit — Port-call density event count + firm-port exposure mapping
 
 **작성일**: 2026-06-07
-**Source-of-truth**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 sub-gates 1b, 1c
-**Repo**: `D:/vscode/us_port_congestion_supply_chain_xs/`
+**Source-of-truth**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 sub-gates 1b, 1c
+**Repo**: `<internal>/us_port_congestion_supply_chain_xs/`
 **Predecessors**: `audits/2026-06-07-U75-day1-evidence-audit.md`, `audits/2026-06-07-U75-day2-step1a-evidence-audit.md`
 **Decision basis**: Option α confirmed 2026-06-07 (period_start = 2015-01-01, single-format daily-CSV pipeline).
 
@@ -262,8 +262,8 @@ UA: `U75 academic research project u75-port-congestion@research.local`
 
 - Step 1a audit: `audits/2026-06-07-U75-day2-step1a-evidence-audit.md`
 - Day-1 audit: `audits/2026-06-07-U75-day1-evidence-audit.md`
-- Autopilot SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 / §LOCK C SHA-256 COMMIT FORMAT
-- Y1 sister LOCKED close-report: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` §5
+- Autopilot SoT: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 / §LOCK C SHA-256 COMMIT FORMAT
+- Y1 sister LOCKED close-report: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` §5
 - SPEC §0.3 11(f) Nature HSSC 2025 pre-catalogued footnote (commit `1a332d4`)
 - NOAA Marine Cadastre AIS: https://coast.noaa.gov/htdata/CMSP/AISDataHandler/
 - SEC EDGAR ticker map: https://www.sec.gov/files/company_tickers.json

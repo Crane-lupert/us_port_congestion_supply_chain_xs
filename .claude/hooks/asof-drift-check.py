@@ -33,7 +33,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]  # .claude/hooks/<this> -> repo root
 VENDORED_ROOT = REPO_ROOT / "_vendored" / "asof_manifest"
 LOCK_PATH = VENDORED_ROOT / "_manifest.lock"
-META_HARNESS_SOT = Path("D:/vscode/meta-harness/data/asof-manifest")
+META_HARNESS_SOT = Path("<internal>/meta-harness/data/asof-manifest")
 SUPPORTED_SCHEMA_VERSIONS = ("v1",)
 
 
@@ -51,7 +51,7 @@ def main() -> int:
         if VENDORED_ROOT.parent.exists():
             print(
                 f"⚠ asof: vendored layout missing at {VENDORED_ROOT}. "
-                f"Run: python D:/vscode/meta-harness/scripts/asof-vendored/sync.py {REPO_ROOT}"
+                f"Run: python <internal>/meta-harness/scripts/asof-vendored/sync.py {REPO_ROOT}"
             )
         return 0  # non-blocking
 
@@ -98,7 +98,7 @@ def main() -> int:
             f"⚠ asof drift: {len(drifted)} files stale{age_str}: "
             f"{', '.join(drifted[:3])}{'...' if len(drifted) > 3 else ''}"
         )
-        print(f"  Refresh: python D:/vscode/meta-harness/scripts/asof-vendored/sync.py {REPO_ROOT}")
+        print(f"  Refresh: python <internal>/meta-harness/scripts/asof-vendored/sync.py {REPO_ROOT}")
     else:
         # In sync — print nothing on success (avoid noise in every session)
         pass

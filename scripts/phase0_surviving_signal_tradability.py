@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-REPO = Path("D:/vscode/us_port_congestion_supply_chain_xs")
+REPO = Path("<internal>/us_port_congestion_supply_chain_xs")
 COST_BPS = 10.0  # one-leg long-only
 SEED = 20260607
 B = 1000

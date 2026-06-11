@@ -16,8 +16,8 @@ Consumer code (`shared_utils/asof.py`) reads this to automatically apply the cor
 Where:
 - `vendor` — one of `fnguide` / `wrds` / `dart` / `yfinance` / `krx` / `binance` / `onchain` / `sec_edgar` / `fred` / etc.
 - `source` — vendor-specific path or schema identifier:
-  - FnGuide xlsx: `E:/Fnguide/매출액_원.xlsx` (file path).
-  - FnGuide CSV §B item: `E:/personal_bot_kr_data_fnguide_backup/data_fnguide/<file>.CSV#<item_code>` (file + item code hash).
+  - FnGuide xlsx: `<fnguide>/매출액_원.xlsx` (file path).
+  - FnGuide CSV §B item: `<kr-fnguide-backup>/data_fnguide/<file>.CSV#<item_code>` (file + item code hash).
   - WRDS: `<schema>.<table>` (e.g., `comp_na_daily_all.fundq`).
   - DART: `dart` (single endpoint).
   - SEC EDGAR: `sec_edgar` (single endpoint).
@@ -27,8 +27,8 @@ Where:
   - FnGuide CSV §B: Item code (e.g., `FP70904001`).
 
 **Examples**:
-- `fnguide.E:/Fnguide/매출액_원.xlsx.default`
-- `fnguide.E:/personal_bot_kr_data_fnguide_backup/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#관리종목여부.default`
+- `fnguide.<fnguide>/매출액_원.xlsx.default`
+- `fnguide.<kr-fnguide-backup>/data_fnguide/한국주식_샤프용EPS_남직원수.CSV#관리종목여부.default`
 - `wrds.comp_na_daily_all.fundq.<value_fields>`
 - `wrds.tr_ibes.det_xepsus.<forecast_fields>`
 - `dart.opendart.rcept_dt`
@@ -127,14 +127,14 @@ def assert_no_lookahead(panel: pd.DataFrame, value_cols: list = None) -> None:
 
 ## §5 Refresh protocol
 
-Scanner scripts in `D:/vscode/meta-harness/scripts/build-asof-manifest/`:
+Scanner scripts in `<internal>/meta-harness/scripts/build-asof-manifest/`:
 - `wrds_scanner.py` — reads dump csv.gz files, computes empirical datadate→rdq / fpedats→anndats deltas.
-- `fnguide_scanner.py` — reads E:/Fnguide/ + §B dump, cross-references DART OpenAPI rcept_dt for 50-firm sample.
+- `fnguide_scanner.py` — reads <fnguide>/ + §B dump, cross-references DART OpenAPI rcept_dt for 50-firm sample.
 - `dart_scanner.py` / `yfinance_scanner.py` / `krx_scanner.py` — trivial (sources are knowable-date-stamped by definition).
 
 Trigger to re-run:
 1. WRDS dump file_count delta ≥ 50 since `_meta.last_full_rebuild`.
-2. FnGuide dump update (file mtime change on E:/Fnguide/ or backup root).
+2. FnGuide dump update (file mtime change on <fnguide>/ or backup root).
 3. Manual refresh requested by user.
 4. Scanner version bump (logic change).
 
@@ -144,8 +144,8 @@ After re-run, scanner overwrites the affected `<vendor>.json` and bumps `_meta.l
 
 ## §6 Authority + propagation
 
-- **Single source of truth**: `D:/vscode/meta-harness/data/asof-manifest/`.
-- **Consumer location**: `D:/vscode/portfolio-coordination/shared-utils/shared_utils/asof.py`.
+- **Single source of truth**: `<internal>/meta-harness/data/asof-manifest/`.
+- **Consumer location**: `<internal>/portfolio-coordination/shared-utils/shared_utils/asof.py`.
 - **Research repo usage**: `from shared_utils.asof import load_panel_with_asof, assert_no_lookahead`. The manifest read is from meta-harness path; portfolio-coordination is the API.
 - **Modification policy**: manifest entries can be added or empirical fields refreshed by scanner; manual classification changes require an audit in `meta-harness/audits/<date>-asof-manifest-<reason>.md`.
 

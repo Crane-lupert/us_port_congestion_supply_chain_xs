@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-REPO = Path("D:/vscode/us_port_congestion_supply_chain_xs")
-WRDS_DUMP = Path("E:/wrds-data-courier/output/dump")
+REPO = Path("<internal>/us_port_congestion_supply_chain_xs")
+WRDS_DUMP = Path("<wrds-dump>/output/dump")
 HIGH = {"tanker", "product-tanker", "dry-bulk", "shipping-bulk"}
 LOW = {"iron-ore", "iron-ore-mining", "iron-ore-aluminum", "iron-ore-steel", "steel",
        "copper", "copper-zinc-coal", "coal", "met-coal",

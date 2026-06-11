@@ -10,12 +10,12 @@
 
 ## Source-of-truth pointers
 
-- **Pre-bootstrap review (THE SoT)**: `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
+- **Pre-bootstrap review (THE SoT)**: `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
 - **Sub-agent F-S35 4-paper deep-read verify**: 2026-06-07 sub-agent opus result (this CLAUDE.md §A.4 captures key findings)
-- **Stage B deep verify**: `D:/vscode/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
-- **Autopilot prompt SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
-- **Phase 1 prompt SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`
-- **Sister Y1 LOCKED precedent**: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
+- **Stage B deep verify**: `<internal>/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
+- **Autopilot prompt SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt`
+- **Phase 1 prompt SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`
+- **Sister Y1 LOCKED precedent**: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md`
 
 ## Operational guardrails (P1 anti-pattern only + amendments)
 
@@ -38,7 +38,7 @@
 ## 4-layer governance (mandatory)
 
 ### (a) WRDS access — local dump path only (Rule 6)
-- `E:/wrds-data-courier/output/dump/` files only
+- `<wrds-dump>/output/dump/` files only
 - 사용 schemas: `crsp_a_stock.dsf_v2` 4.42 GB REAL + `comp_na_daily_all.funda` 295 MB REAL
 
 ### (b) LLM call — portfolio-coordination only (Rule 6)
@@ -55,12 +55,12 @@
 
 ## Skills imported
 
-@D:/vscode/meta-harness/skills/karpathy-guidelines/SKILL.md
-@D:/vscode/meta-harness/skills/abandon-criteria/SKILL.md
-@D:/vscode/meta-harness/skills/drift-watchdog/SKILL.md
-@D:/vscode/meta-harness/skills/protected-long-task/SKILL.md
-@D:/vscode/meta-harness/skills/inter-repo-autonomy/SKILL.md
-@D:/vscode/meta-harness/skills/repo-autonomy-overnight/SKILL.md
+@<internal>/meta-harness/skills/karpathy-guidelines/SKILL.md
+@<internal>/meta-harness/skills/abandon-criteria/SKILL.md
+@<internal>/meta-harness/skills/drift-watchdog/SKILL.md
+@<internal>/meta-harness/skills/protected-long-task/SKILL.md
+@<internal>/meta-harness/skills/inter-repo-autonomy/SKILL.md
+@<internal>/meta-harness/skills/repo-autonomy-overnight/SKILL.md
 
 ## §A L4 STRONG distinct 4-paper matrix (amendment #2 — sub-agent verify 2026-06-07)
 
@@ -96,13 +96,13 @@ Y1 success = rare anomaly. U75 PROCEED via Carvalho swap PARTIAL + L4 STRONG dis
 - Phase 0 probe 실행 = 본 repo session 만
 
 ## DO NOT TOUCH
-- `D:/vscode/ais_maritime_shipping_xs/` (Y1 LOCKED, sister)
-- `D:/vscode/us_ais_route_diversion_event_study_xs/` (U63 sister, separate)
-- `D:/vscode/personal_bot_*/`
+- `<internal>/<private-Y1>/` (Y1 LOCKED, sister)
+- `<internal>/us_ais_route_diversion_event_study_xs/` (U63 sister, separate)
+- `<internal>/personal_bot_*/`
 
 ## Cross-reference
-- `D:/vscode/meta-harness/CLAUDE.md`
-- `D:/vscode/meta-harness/audits/monitor-list.md` §1 Tier 2 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
+- `<internal>/meta-harness/CLAUDE.md`
+- `<internal>/meta-harness/audits/monitor-list.md` §1 Tier 2 F-S35 + §2 Spire/Kpler + §3 Y1 anomaly
 - Carvalho-Nirei-Saito-Tahbaz-Salehi 2021 QJE (NEW PRIMARY ANCHOR — Day-1 PDF body deep-read mandatory, amendment #6)
 - Bai-Li 2021 SSRN 3851173 / Cost of Delivery Delays arXiv 2501.08728 / Acemoglu-Tahbaz-Salehi 2025 RES (Day-1 deep-read mandatory)
 

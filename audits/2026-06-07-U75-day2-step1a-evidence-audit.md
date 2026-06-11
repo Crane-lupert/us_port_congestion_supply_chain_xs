@@ -1,8 +1,8 @@
 # U75 Phase 0 Day-2 Step 1a evidence audit — NOAA Marine Cadastre US port AIS coverage probe
 
 **작성일**: 2026-06-07
-**Source-of-truth**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 sub-gate 1a
-**Repo**: `D:/vscode/us_port_congestion_supply_chain_xs/`
+**Source-of-truth**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1 sub-gate 1a
+**Repo**: `<internal>/us_port_congestion_supply_chain_xs/`
 **Scope**: Day-2 Step 1a only — NOAA Marine Cadastre US 200-port AIS coverage 2014-2024 floor verification. Sub-gates 1b (event count) + 1c (firm-port mapping) DEFERRED to Day 2-3 multi-day data probe.
 **Predecessor**: `audits/2026-06-07-U75-day1-evidence-audit.md` (Day-1 5/6 PASS + Bai-Li 1e PARTIAL via Option B override)
 
@@ -263,11 +263,11 @@ Conditional on user decision:
 
 ## §8 Cross-reference
 
-- Autopilot SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1
+- Autopilot SoT: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` §STEP 1
 - Day-1 audit: `audits/2026-06-07-U75-day1-evidence-audit.md`
-- Y1 LOCKED close-report: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` §5 (NOAA inheritance baseline)
+- Y1 LOCKED close-report: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` §5 (NOAA inheritance baseline)
 - CLAUDE.md §0.3-1 Lock F US-data deterministic violation HARD KILL
-- Pre-bootstrap review SoT: `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` Lock C schema (period_start needs revision)
+- Pre-bootstrap review SoT: `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` Lock C schema (period_start needs revision)
 - WPI HDX dataset: https://data.humdata.org/dataset/world-port-index (id `3f976f27-2566-4ea7-b29e-7fc6ebc90aab`, license CC0)
 - NOAA Marine Cadastre AIS data: https://coast.noaa.gov/htdata/CMSP/AISDataHandler/
 

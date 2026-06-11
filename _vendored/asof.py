@@ -8,9 +8,9 @@ Deployment pattern (2026-06-05 bootstrap-time vendored copy):
         ├── wrds.json
         └── ... (one per vendor)
 
-Manifest SoT: D:/vscode/meta-harness/data/asof-manifest/<vendor>.json
-Schema spec:  D:/vscode/meta-harness/data/asof-manifest/_schema.md
-Sync utility: D:/vscode/meta-harness/scripts/asof-vendored/sync.py
+Manifest SoT: <internal>/meta-harness/data/asof-manifest/<vendor>.json
+Schema spec:  <internal>/meta-harness/data/asof-manifest/_schema.md
+Sync utility: <internal>/meta-harness/scripts/asof-vendored/sync.py
 
 Usage in research repos:
     from _vendored.asof import load_panel_with_asof, assert_no_lookahead, check_drift
@@ -23,7 +23,7 @@ Usage in research repos:
         print(f"warning: {drift.drifted_files} are stale; consider sync")
 
     # Auto-shifted panel load
-    panel = load_panel_with_asof("E:/Fnguide/매출액_원.xlsx", vendor="fnguide")
+    panel = load_panel_with_asof("<fnguide>/매출액_원.xlsx", vendor="fnguide")
     assert_no_lookahead(panel, value_cols=["revenue", "operating_income"])
 
 Public API:
@@ -84,7 +84,7 @@ def _default_manifest_root() -> Path:
     if sibling.exists() and any(sibling.glob("*.json")):
         return sibling
     # fallback (development / meta-harness internal)
-    return Path("D:/vscode/meta-harness/data/asof-manifest")
+    return Path("<internal>/meta-harness/data/asof-manifest")
 
 
 _DEFAULT_MANIFEST_ROOT = _default_manifest_root()
@@ -563,7 +563,7 @@ def _load_fnguide_csv(
     encoding: Optional[str] = None,
     **kwargs,
 ) -> pd.DataFrame:
-    """Load a FnGuide CSV file (e.g., E:/Fnguide/daily_price.csv).
+    """Load a FnGuide CSV file (e.g., <fnguide>/daily_price.csv).
 
     Layout differs from xlsx: column headers are already symbols and the first
     column is the date axis. Auto-detects the date column via a small regex set.
@@ -781,7 +781,7 @@ class DriftResult:
             return (
                 f"asof: ⚠ SCHEMA BREAKING — vendored schema_version not in "
                 f"{SUPPORTED_SCHEMA_VERSIONS}. Re-bootstrap required: "
-                f"python D:/vscode/meta-harness/scripts/asof-vendored/sync.py <this-repo>"
+                f"python <internal>/meta-harness/scripts/asof-vendored/sync.py <this-repo>"
             )
         if self.in_sync:
             age = f" (sync age {self.lock_age_days}d)" if self.lock_age_days is not None else ""
@@ -789,7 +789,7 @@ class DriftResult:
         return (
             f"asof: ⚠ drift detected in {len(self.drifted_files)} files: "
             f"{', '.join(self.drifted_files[:3])}{'...' if len(self.drifted_files) > 3 else ''}. "
-            f"Run: python D:/vscode/meta-harness/scripts/asof-vendored/sync.py <this-repo>"
+            f"Run: python <internal>/meta-harness/scripts/asof-vendored/sync.py <this-repo>"
         )
 
 
@@ -811,7 +811,7 @@ def check_drift(
 
     Parameters:
         vendored_root: vendored manifest folder. Default: auto-detected per `_default_manifest_root`.
-        sot_root: meta-harness SoT folder. Default: `D:/vscode/meta-harness/data/asof-manifest`.
+        sot_root: meta-harness SoT folder. Default: `<internal>/meta-harness/data/asof-manifest`.
         strict_schema: if True, raise `SchemaVersionMismatchError` immediately on schema breaking.
 
     Returns:
@@ -823,7 +823,7 @@ def check_drift(
     if vendored_root is None:
         vendored_root = _DEFAULT_MANIFEST_ROOT
     if sot_root is None:
-        sot_root = Path("D:/vscode/meta-harness/data/asof-manifest")
+        sot_root = Path("<internal>/meta-harness/data/asof-manifest")
 
     lock_path = Path(vendored_root) / "_manifest.lock"
     if not lock_path.exists():

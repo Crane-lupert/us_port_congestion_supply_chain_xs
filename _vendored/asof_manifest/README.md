@@ -9,8 +9,8 @@
 ## §1 Architecture (3 pieces)
 
 1. **Manifest files** (this directory) — per-vendor JSON catalog of `(vendor, source, field) → classification + shift_recipe`. Authoritative.
-2. **Scanner scripts** (`D:/vscode/meta-harness/scripts/build-asof-manifest/`) — refresh manifest from current data dumps. Empirical evidence-driven.
-3. **Consumer API** (`D:/vscode/portfolio-coordination/shared-utils/shared_utils/asof.py`) — research repos import this; manifest read happens transparently.
+2. **Scanner scripts** (`<internal>/meta-harness/scripts/build-asof-manifest/`) — refresh manifest from current data dumps. Empirical evidence-driven.
+3. **Consumer API** (`<internal>/portfolio-coordination/shared-utils/shared_utils/asof.py`) — research repos import this; manifest read happens transparently.
 
 Schema: see `_schema.md` (v1 spec).
 
@@ -38,7 +38,7 @@ from shared_utils.asof import load_panel_with_asof, assert_no_lookahead
 
 # Vendor-specific loader returns panel with as_of_date auto-shifted per manifest
 panel = load_panel_with_asof(
-    path="E:/Fnguide/매출액_원.xlsx",
+    path="<fnguide>/매출액_원.xlsx",
     vendor="fnguide",
 )
 # panel.as_of_date is now correctly shifted (DART rcept_dt cross-ref via external_lookup)

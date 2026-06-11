@@ -24,8 +24,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-REPO = Path("D:/vscode/us_port_congestion_supply_chain_xs")
-WRDS_DUMP = Path("E:/wrds-data-courier/output/dump")
+REPO = Path("<internal>/us_port_congestion_supply_chain_xs")
+WRDS_DUMP = Path("<wrds-dump>/output/dump")
 SEED = 20260607
 B = 1000
 CRIT_T = 2.78

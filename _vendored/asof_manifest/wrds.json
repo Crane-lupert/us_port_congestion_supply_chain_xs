@@ -4,7 +4,7 @@
     "vendor": "wrds",
     "last_full_rebuild": "2026-06-04T18:56:15Z",
     "scanner_version": "wrds_scanner.py@v1.0_2026-06-05",
-    "dump_root_or_endpoint": "E:/wrds-data-courier/output/dump/",
+    "dump_root_or_endpoint": "<wrds-dump>/output/dump/",
     "notes": "Initial stub seeded from wrds-dump-usability-snapshot.md §B + §B.5 Pattern A risk catalog. Empirical datadate→rdq / fpedats→anndats deltas pending wrds_scanner.py first run."
   },
   "entries": {
@@ -286,7 +286,7 @@
       "safe_as_of_field": null,
       "shift_recipe": "shift_calendar_days",
       "shift_recipe_fallback_days": 45,
-      "notes": "CRSP MF fund_flows publication lag ~30-60d post month-end. No clean knowable-date field in same table. D8 (passive_active_flow_disagreement_llm) verified precedent: signal_lag_quarters ∈ {0,1,2} sweep + Gate L 0.71/0.63 ≥ 0.50 lock under lag=1 conservative. Recommend +45 calendar days as default safe shift (midpoint of 30-60d range).",
+      "notes": "CRSP MF fund_flows publication lag ~30-60d post month-end. No clean knowable-date field in same table. D8 (<private-D8>) verified precedent: signal_lag_quarters ∈ {0,1,2} sweep + Gate L 0.71/0.63 ≥ 0.50 lock under lag=1 conservative. Recommend +45 calendar days as default safe shift (midpoint of 30-60d range).",
       "provenance": {
         "evidence_audit": "audits/2026-06-04-asof-date-bias-portfolio-wide-data-source-audit.md §4.2 D8",
         "added": "2026-06-05",

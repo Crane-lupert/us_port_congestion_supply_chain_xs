@@ -1,6 +1,6 @@
 # U75 us_port_congestion_supply_chain_xs FROZEN-TWO-LAYER close-report (2026-06-08)
 
-**Repo**: `D:/vscode/us_port_congestion_supply_chain_xs/`
+**Repo**: `<internal>/us_port_congestion_supply_chain_xs/`
 **Outcome class**: **FROZEN-TWO-LAYER** (F-S35 family sub-finding absorption; NOT advanced to LAYER A LOCKED)
 **Determination**: 2026-06-08 (Day-3/Day-4 of Phase 0 5-7 day cheap-kill budget)
 **Cumulative LLM spend**: $0.00 (zero-LLM architecture per Phase 0 SoT)
@@ -8,7 +8,7 @@
 **Source-of-truth verdict JSON**: `data/phase0/step9_verdict.json`
 **Lock C committed Day-2**: `data/lookahead_lock.json` (sha=db3c3ee0) per commit `f3a0d41`
 
-Per `D:/vscode/meta-harness/templates/launch-bootstrap-protocol.md` Rule 3, this is the mandatory meta-harness close-report for the FROZEN-TWO-LAYER outcome at Phase 0 cheap-kill completion. Structure §1-6.
+Per `<internal>/meta-harness/templates/launch-bootstrap-protocol.md` Rule 3, this is the mandatory meta-harness close-report for the FROZEN-TWO-LAYER outcome at Phase 0 cheap-kill completion. Structure §1-6.
 
 ---
 
@@ -65,7 +65,7 @@ Per `D:/vscode/meta-harness/templates/launch-bootstrap-protocol.md` Rule 3, this
 
 | Phase | Date | Deliverable | Verdict |
 |---|---|---|---|
-| Pre-bootstrap review + 6 amendments + sub-agent verify | 2026-06-07 (06:30) | `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` | Rule 9 LAUNCH-with-tag + user explicit override |
+| Pre-bootstrap review + 6 amendments + sub-agent verify | 2026-06-07 (06:30) | `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md` | Rule 9 LAUNCH-with-tag + user explicit override |
 | Bootstrap U75 repo (CLAUDE.md + SPEC.md + Lock F audit script + skills imports) | 2026-06-07 (commit `bf309fc`) | repo skeleton | PASS |
 | Day-1 evidence audit (1d/1e 3-of-4 PASS + Bai-Li PARTIAL Option B override / 1f / 1g / 1h) | 2026-06-07 (commit `d7b5dd7`) | `audits/2026-06-07-U75-day1-evidence-audit.md` | 5/6 PASS + Bai-Li PARTIAL via override |
 | Day-2 Step 1a NOAA Marine Cadastre coverage probe + Option α decision (drop 2014, period_start=2015-01-01) | 2026-06-07 (commit `ea2bf6c`) | `audits/2026-06-07-U75-day2-step1a-evidence-audit.md` | 4 PASS + 1 DECISION FLAG |
@@ -129,7 +129,7 @@ U75 may be re-entered into Phase 1 LOCKED-redetermination conditional on **ALL**
 
 1. **Full NOAA Marine Cadastre AIS 2015-2024 ingest** — replace regime-event labels (7 events) with full rolling 90d z-score signal + event detection at z≥2 + persistence ≥7d. Target N_event ≥ 30 (per Lock C 1b floor) but realistically 80-120 per Day-2 §1.6 conservative extrap (98 events).
 
-2. **CRSP dsf_v2 canonical returns** (`E:/wrds-data-courier/output/dump/crsp_a_stock.dsf_v2.csv.gz` 4.42 GB REAL) — replace yfinance Phase 0 cheap-kill prices with WRDS canonical daily returns + permno-level firm identification.
+2. **CRSP dsf_v2 canonical returns** (`<wrds-dump>/output/dump/crsp_a_stock.dsf_v2.csv.gz` 4.42 GB REAL) — replace yfinance Phase 0 cheap-kill prices with WRDS canonical daily returns + permno-level firm identification.
 
 3. **Carvalho 2021 firm sales growth direct panel control** — replace XLI_mom30 proxy with firm-level pre-event sales-growth Carvalho 2021 §IV firm panel. Implementation: Compustat funda (`comp_na_daily_all.funda.csv.gz` 295 MB REAL) annual `sale` / Compustat fundq quarterly `saleq` lag-1 to lag-4 → firm-level growth control.
 
@@ -137,7 +137,7 @@ U75 may be re-entered into Phase 1 LOCKED-redetermination conditional on **ALL**
 
 5. **N_event ≥ 30 cluster-bootstrap re-test** — current Phase 0 N_event = 7 → small-sample inference concern (placebo z max +0.79). Phase 1 N_event ≥ 30 + per-event cluster bootstrap of portfolio Sharpe.
 
-6. **Y1 sister cross-validation** — per FRESH:LOCKED 1:2 cap §3 monitor-list: measure signal orthogonality between Y1 storage-anchored vessel + U63 routing + U75 congestion. Phase 1 P1-A objective per `D:/vscode/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`.
+6. **Y1 sister cross-validation** — per FRESH:LOCKED 1:2 cap §3 monitor-list: measure signal orthogonality between Y1 storage-anchored vessel + U63 routing + U75 congestion. Phase 1 P1-A objective per `<internal>/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`.
 
 7. **Layer D residual re-test on Phase 1 N_event** — if Layer D residual attenuation remains ≥0.90 on strongest cell with Phase 1 direct Carvalho/Bai-Li controls → permanent FROZEN-TWO-LAYER tier (F-S35 family permanent sub-finding); else re-tier evaluation.
 
@@ -172,7 +172,7 @@ U75 may be re-entered into Phase 1 LOCKED-redetermination conditional on **ALL**
 ### §5.1 Reproduction commands
 
 ```bash
-cd D:/vscode/us_port_congestion_supply_chain_xs
+cd <internal>/us_port_congestion_supply_chain_xs
 
 # 1. Step 2-9 end-to-end (slow path, ~5-7 min: yfinance + bootstrap)
 python scripts/phase0_cheap_kill.py 2>&1 | tee data/phase0_run.log
@@ -190,7 +190,7 @@ python -c "import json, hashlib; ld=json.load(open('data/lookahead_lock.json'));
 ### §5.2 Source data dependencies
 
 - **yfinance** Phase 0 cheap-kill (38 firms + SPY + IYT + DBC + USO + XLE + XLB + XLI) 2019-01-01 → 2025-12-31, auto_adjust=True
-- **FF5+UMD daily** `E:/wrds-data-courier/output/dump/ff_all.fivefactors_daily.csv.gz` (date, mktrf, smb, hml, rmw, cma, rf, umd)
+- **FF5+UMD daily** `<wrds-dump>/output/dump/ff_all.fivefactors_daily.csv.gz` (date, mktrf, smb, hml, rmw, cma, rf, umd)
 - **NOAA Marine Cadastre AIS** 5-day stratified sample (`data/raw_sample/AIS_*.zip` + `data/raw_sample/portcall_density_5day.json`) per Day-2 §1
 - **WPI HDX 666 US ports** (`data/wpi_us/WPI.shp` + `data/wpi_us/wpi_us_ports.csv`)
 - **Curated universe 38 firms** (`data/firms/curated_universe.csv`) per Day-2 §2
@@ -206,9 +206,9 @@ python -c "import json, hashlib; ld=json.load(open('data/lookahead_lock.json'));
 
 ## §6 Follow-up obligations
 
-1. **Update `D:/vscode/meta-harness/audits/monitor-list.md`** — add U75 FROZEN absorption result to §1 F-S35 family monitor + §3 Y1 anomaly caveat (Y1 success not generalized; U75 sub-finding-absorbed confirmed within F-S35).
+1. **Update `<internal>/meta-harness/audits/monitor-list.md`** — add U75 FROZEN absorption result to §1 F-S35 family monitor + §3 Y1 anomaly caveat (Y1 success not generalized; U75 sub-finding-absorbed confirmed within F-S35).
 
-2. **Update `D:/vscode/meta-harness/MEMORY.md` index** — replace `project_u75_day2_lockC_committed.md` reference with `project_u75_phase0_FROZEN_TWO_LAYER.md` final-status anchor.
+2. **Update `<internal>/meta-harness/MEMORY.md` index** — replace `project_u75_day2_lockC_committed.md` reference with `project_u75_phase0_FROZEN_TWO_LAYER.md` final-status anchor.
 
 3. **Repo CLAUDE.md** — update `Status: Phase 0 entry` → `Status: Phase 0 FROZEN-TWO-LAYER (2026-06-08) — F-S35 family sub-finding absorption confirmed; Phase 1 re-entry conditional on §4 prerequisites`.
 
@@ -216,7 +216,7 @@ python -c "import json, hashlib; ld=json.load(open('data/lookahead_lock.json'));
 
 5. **NO gh push / PR / public release** — Phase 0 cheap-kill FROZEN tier does not advance to paper-practical or public push. Phase 1 re-entry conditional only.
 
-6. **Phase 1 prompt SoT review** — `D:/vscode/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt` should be re-read by next-session to determine whether Phase 1 conditional re-entry is justified given current FROZEN absorption result. Recommendation: defer Phase 1 entry until F-S35 family monitor (§1) shows new entrant disruption + N_event-30+ direct AIS feasibility is greenlighted.
+6. **Phase 1 prompt SoT review** — `<internal>/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt` should be re-read by next-session to determine whether Phase 1 conditional re-entry is justified given current FROZEN absorption result. Recommendation: defer Phase 1 entry until F-S35 family monitor (§1) shows new entrant disruption + N_event-30+ direct AIS feasibility is greenlighted.
 
 7. **Semi-annual F-S35 saturation re-check** (amendment #4) — next at 2026-12-08, 2027-06-08, etc. If a newly-published 2026-2027 cohort paper directly matches firm-CAR DV with US AIS port-call density signal → U75-11(f) HARD KILL fires retroactively; current FROZEN absorption status would be downgraded to formally ABANDONED-via-saturation.
 
@@ -224,11 +224,11 @@ python -c "import json, hashlib; ld=json.load(open('data/lookahead_lock.json'));
 
 ## §7 Cross-reference
 
-- **Pre-bootstrap review SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
-- **Autopilot prompt SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` (Step 2-9)
-- **Phase 1 prompt SoT**: `D:/vscode/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`
-- **Stage B deep verify**: `D:/vscode/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
-- **Y1 LOCKED close-report precedent**: `D:/vscode/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` (template structure)
+- **Pre-bootstrap review SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-port-congestion-reframe-bootstrap-review.md`
+- **Autopilot prompt SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-autopilot-prompt.txt` (Step 2-9)
+- **Phase 1 prompt SoT**: `<internal>/meta-harness/audits/2026-06-07-U75-phase1-autopilot-prompt.txt`
+- **Stage B deep verify**: `<internal>/meta-harness/audits/2026-06-06-iter6-stage-B-deep-verify-U75-U77.md` §2
+- **Y1 LOCKED close-report precedent**: `<internal>/meta-harness/audits/2026-05-31-Y1-ais-maritime-LAYER-A-LOCKED-close-report.md` (template structure)
 - **Carvalho-Nirei-Saito-Tahbaz-Salehi 2021 QJE** — primary anchor (Day-1 PDF body deep-read PASS)
 - **Bai-Li 2021 SSRN 3851173** — Layer D placebo control (Day-1 PARTIAL paywall override; amendment #3)
 - **Cost of Delivery Delays 2025 arXiv 2501.08728** — Day-1 deep-read PASS
